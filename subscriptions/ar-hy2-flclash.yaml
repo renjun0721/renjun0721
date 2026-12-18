@@ -1,0 +1,31 @@
+{
+  "mixed-port": 7890,
+  "allow-lan": false,
+  "mode": "rule",
+  "log-level": "info",
+  "proxies": [
+    {
+      "password": "fd4cdd66-107c-4f4b-9418-38b615e1b8d8",
+      "type": "hysteria2",
+      "name": "hy2-阿根廷",
+      "skip-cert-verify": true,
+      "udp": true,
+      "sni": "agt.721609.xyz",
+      "port": 19018,
+      "server": "agt.721609.xyz"
+    }
+  ],
+  "proxy-groups": [
+    {
+      "name": "节点选择",
+      "type": "select",
+      "proxies": [
+        "hy2-阿根廷",
+        "DIRECT"
+      ]
+    }
+  ],
+  "rules": [
+    "MATCH,节点选择"
+  ]
+}
